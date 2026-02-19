@@ -1,6 +1,6 @@
-import type { StreamFn } from "@mariozechner/pi-agent-core";
-import type { SimpleStreamOptions } from "@mariozechner/pi-ai";
-import { streamSimple } from "@mariozechner/pi-ai";
+import type { StreamFn } from "../../agent-ports/pi-agent-core.js";
+import type { SimpleStreamOptions } from "../../agent-ports/pi-ai.js";
+import { streamSimple } from "../../agent-ports/pi-ai.js";
 import type { OpenClawConfig } from "../../config/config.js";
 import { log } from "./logger.js";
 

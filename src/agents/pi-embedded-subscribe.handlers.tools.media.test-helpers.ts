@@ -1,5 +1,5 @@
-import type { AgentEvent } from "@mariozechner/pi-agent-core";
 import type { Mock } from "vitest";
+import type { AgentEvent } from "../agent-ports/pi-agent-core.js";
 import {
   handleToolExecutionEnd,
   handleToolExecutionStart,

@@ -1,5 +1,5 @@
-import type { AssistantMessage } from "@mariozechner/pi-ai";
 import { describe, expect, it } from "vitest";
+import type { AssistantMessage } from "../agent-ports/pi-ai.js";
 import {
   BILLING_ERROR_USER_MESSAGE,
   formatBillingErrorMessage,

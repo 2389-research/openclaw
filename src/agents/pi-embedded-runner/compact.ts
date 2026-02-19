@@ -1,12 +1,12 @@
 import fs from "node:fs/promises";
 import os from "node:os";
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
+import type { AgentMessage } from "../../agent-ports/pi-agent-core.js";
 import {
   createAgentSession,
   estimateTokens,
   SessionManager,
   SettingsManager,
-} from "@mariozechner/pi-coding-agent";
+} from "../../agent-ports/pi-coding-agent.js";
 import { resolveHeartbeatPrompt } from "../../auto-reply/heartbeat.js";
 import type { ReasoningLevel, ThinkLevel } from "../../auto-reply/thinking.js";
 import { resolveChannelCapabilities } from "../../config/channel-capabilities.js";

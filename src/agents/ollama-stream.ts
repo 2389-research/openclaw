@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { StreamFn } from "@mariozechner/pi-agent-core";
+import type { StreamFn } from "../agent-ports/pi-agent-core.js";
 import type {
   AssistantMessage,
   StopReason,
@@ -7,8 +7,8 @@ import type {
   ToolCall,
   Tool,
   Usage,
-} from "@mariozechner/pi-ai";
-import { createAssistantMessageEventStream } from "@mariozechner/pi-ai";
+} from "../agent-ports/pi-ai.js";
+import { createAssistantMessageEventStream } from "../agent-ports/pi-ai.js";
 
 export const OLLAMA_NATIVE_BASE_URL = "http://127.0.0.1:11434";
 

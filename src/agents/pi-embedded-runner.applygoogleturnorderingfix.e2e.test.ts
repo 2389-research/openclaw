@@ -1,6 +1,6 @@
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
-import { SessionManager } from "@mariozechner/pi-coding-agent";
 import { describe, expect, it, vi } from "vitest";
+import type { AgentMessage } from "../agent-ports/pi-agent-core.js";
+import { SessionManager } from "../agent-ports/pi-coding-agent.js";
 import { applyGoogleTurnOrderingFix } from "./pi-embedded-runner.js";
 
 describe("applyGoogleTurnOrderingFix", () => {

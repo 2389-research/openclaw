@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
-import type { AgentMessage, AgentTool } from "@mariozechner/pi-agent-core";
-import type { SessionManager } from "@mariozechner/pi-coding-agent";
 import type { TSchema } from "@sinclair/typebox";
+import type { AgentMessage, AgentTool } from "../../agent-ports/pi-agent-core.js";
+import type { SessionManager } from "../../agent-ports/pi-coding-agent.js";
 import type { OpenClawConfig } from "../../config/config.js";
 import { registerUnhandledRejectionHandler } from "../../infra/unhandled-rejections.js";
 import {

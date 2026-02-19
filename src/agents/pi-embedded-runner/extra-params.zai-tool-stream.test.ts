@@ -1,10 +1,10 @@
-import type { StreamFn } from "@mariozechner/pi-agent-core";
-import type { Context, Model, SimpleStreamOptions } from "@mariozechner/pi-ai";
 import { describe, expect, it, vi } from "vitest";
+import type { StreamFn } from "../../agent-ports/pi-agent-core.js";
+import type { Context, Model, SimpleStreamOptions } from "../../agent-ports/pi-ai.js";
 import { applyExtraParamsToAgent } from "./extra-params.js";
 
 // Mock streamSimple for testing
-vi.mock("@mariozechner/pi-ai", () => ({
+vi.mock("../../agent-ports/pi-ai.js", () => ({
   streamSimple: vi.fn(() => ({
     push: vi.fn(),
     result: vi.fn(),

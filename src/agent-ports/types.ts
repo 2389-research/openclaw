@@ -1,5 +1,5 @@
-import type { AgentMessage as PiAgentMessage } from "@mariozechner/pi-agent-core";
-import type { ImageContent, TextContent } from "@mariozechner/pi-ai";
+import type { AgentMessage as PiAgentMessage } from "./pi-agent-core.js";
+import type { ImageContent, TextContent } from "./pi-ai.js";
 
 // OpenClaw-native agent type primitives for framework-agnostic messaging and tool results.
 

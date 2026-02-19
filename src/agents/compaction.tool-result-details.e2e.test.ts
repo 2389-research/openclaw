@@ -1,14 +1,14 @@
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { AgentMessage } from "../agent-ports/pi-agent-core.js";
 
 const piCodingAgentMocks = vi.hoisted(() => ({
   generateSummary: vi.fn(async () => "summary"),
   estimateTokens: vi.fn(() => 1),
 }));
 
-vi.mock("@mariozechner/pi-coding-agent", async () => {
-  const actual = await vi.importActual<typeof import("@mariozechner/pi-coding-agent")>(
-    "@mariozechner/pi-coding-agent",
+vi.mock("../agent-ports/pi-coding-agent.js", async () => {
+  const actual = await vi.importActual<typeof import("../agent-ports/pi-coding-agent.js")>(
+    "../agent-ports/pi-coding-agent.js",
   );
   return {
     ...actual,

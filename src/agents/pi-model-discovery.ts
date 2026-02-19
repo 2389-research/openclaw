@@ -1,7 +1,7 @@
 import path from "node:path";
-import { AuthStorage, ModelRegistry } from "@mariozechner/pi-coding-agent";
+import { AuthStorage, ModelRegistry } from "../agent-ports/pi-coding-agent.js";
 
-export { AuthStorage, ModelRegistry } from "@mariozechner/pi-coding-agent";
+export { AuthStorage, ModelRegistry } from "../agent-ports/pi-coding-agent.js";
 
 function createAuthStorage(AuthStorageLike: unknown, path: string) {
   const withFactory = AuthStorageLike as { create?: (path: string) => unknown };

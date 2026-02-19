@@ -1,6 +1,6 @@
-import type { AgentTool, AgentToolResult } from "@mariozechner/pi-agent-core";
 import { Type } from "@sinclair/typebox";
 import { describe, expect, it } from "vitest";
+import type { AgentTool, AgentToolResult } from "../agent-ports/pi-agent-core.js";
 import type { OpenClawConfig } from "../config/config.js";
 import {
   filterToolsByPolicy,

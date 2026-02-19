@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import type { AgentToolResult } from "@mariozechner/pi-agent-core";
 import { Type } from "@sinclair/typebox";
+import type { AgentToolResult } from "../../agent-ports/pi-agent-core.js";
 import {
   type CameraFacing,
   cameraTempPath,

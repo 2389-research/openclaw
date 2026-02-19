@@ -1,3 +1,4 @@
+import { Type } from "@sinclair/typebox";
 import {
   type Context,
   complete,
@@ -6,8 +7,7 @@ import {
   type Model,
   type OpenAICompletionsOptions,
   type Tool,
-} from "@mariozechner/pi-ai";
-import { Type } from "@sinclair/typebox";
+} from "../agent-ports/pi-ai.js";
 import { inferParamBFromIdOrName } from "../shared/model-param-b.js";
 
 const OPENROUTER_MODELS_URL = "https://openrouter.ai/api/v1/models";

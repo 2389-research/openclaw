@@ -1,9 +1,13 @@
 import fs from "node:fs/promises";
 import os from "node:os";
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
-import type { ImageContent } from "@mariozechner/pi-ai";
-import { streamSimple } from "@mariozechner/pi-ai";
-import { createAgentSession, SessionManager, SettingsManager } from "@mariozechner/pi-coding-agent";
+import type { AgentMessage } from "../../../agent-ports/pi-agent-core.js";
+import type { ImageContent } from "../../../agent-ports/pi-ai.js";
+import { streamSimple } from "../../../agent-ports/pi-ai.js";
+import {
+  createAgentSession,
+  SessionManager,
+  SettingsManager,
+} from "../../../agent-ports/pi-coding-agent.js";
 import { resolveHeartbeatPrompt } from "../../../auto-reply/heartbeat.js";
 import { resolveChannelCapabilities } from "../../../config/channel-capabilities.js";
 import { getMachineDisplayName } from "../../../infra/machine-name.js";

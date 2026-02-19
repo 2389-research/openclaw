@@ -1,5 +1,5 @@
-import type { Api, Model } from "@mariozechner/pi-ai";
 import { describe, expect, it } from "vitest";
+import type { Api, Model } from "../agent-ports/pi-ai.js";
 import { normalizeModelCompat } from "./model-compat.js";
 
 const baseModel = (): Model<Api> =>

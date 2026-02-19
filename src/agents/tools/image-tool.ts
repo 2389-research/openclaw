@@ -1,6 +1,6 @@
 import path from "node:path";
-import { type Api, type Context, complete, type Model } from "@mariozechner/pi-ai";
 import { Type } from "@sinclair/typebox";
+import { type Api, type Context, complete, type Model } from "../../agent-ports/pi-ai.js";
 import type { OpenClawConfig } from "../../config/config.js";
 import { resolveUserPath } from "../../utils.js";
 import { getDefaultLocalRoots, loadWebMedia } from "../../web/media.js";

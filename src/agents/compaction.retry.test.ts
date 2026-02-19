@@ -1,11 +1,11 @@
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
-import type { ExtensionContext } from "@mariozechner/pi-coding-agent";
-import * as piCodingAgent from "@mariozechner/pi-coding-agent";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { AgentMessage } from "../agent-ports/pi-agent-core.js";
+import type { ExtensionContext } from "../agent-ports/pi-coding-agent.js";
+import * as piCodingAgent from "../agent-ports/pi-coding-agent.js";
 import { retryAsync } from "../infra/retry.js";
 
 // Mock the external generateSummary function
-vi.mock("@mariozechner/pi-coding-agent", async (importOriginal) => {
+vi.mock("../agent-ports/pi-coding-agent.js", async (importOriginal) => {
   const actual = await importOriginal<typeof piCodingAgent>();
   return {
     ...actual,

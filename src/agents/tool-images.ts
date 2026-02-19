@@ -1,5 +1,5 @@
-import type { AgentToolResult } from "@mariozechner/pi-agent-core";
-import type { ImageContent } from "@mariozechner/pi-ai";
+import type { AgentToolResult } from "../agent-ports/pi-agent-core.js";
+import type { ImageContent } from "../agent-ports/pi-ai.js";
 import { createSubsystemLogger } from "../logging/subsystem.js";
 import {
   buildImageResizeSideGrid,

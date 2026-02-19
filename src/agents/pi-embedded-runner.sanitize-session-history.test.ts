@@ -1,5 +1,5 @@
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { AgentMessage } from "../agent-ports/pi-agent-core.js";
 import * as helpers from "./pi-embedded-helpers.js";
 import {
   expectGoogleModelApiFullSanitizeCall,

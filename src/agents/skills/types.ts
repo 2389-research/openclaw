@@ -1,4 +1,4 @@
-import type { Skill } from "@mariozechner/pi-coding-agent";
+import type { Skill } from "../../agent-ports/pi-coding-agent.js";
 
 export type SkillInstallSpec = {
   id?: string;

@@ -1,5 +1,5 @@
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
-import type { Api, AssistantMessage, Model } from "@mariozechner/pi-ai";
+import type { AgentMessage } from "../../../agent-ports/pi-agent-core.js";
+import type { Api, AssistantMessage, Model } from "../../../agent-ports/pi-ai.js";
 import type { ThinkLevel } from "../../../auto-reply/thinking.js";
 import type { SessionSystemPromptReport } from "../../../config/sessions/types.js";
 import type { MessagingToolSend } from "../../pi-embedded-messaging.js";

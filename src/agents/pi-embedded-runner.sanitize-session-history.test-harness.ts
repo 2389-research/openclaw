@@ -1,6 +1,6 @@
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
-import type { SessionManager } from "@mariozechner/pi-coding-agent";
 import { expect, vi } from "vitest";
+import type { AgentMessage } from "../agent-ports/pi-agent-core.js";
+import type { SessionManager } from "../agent-ports/pi-coding-agent.js";
 import * as helpers from "./pi-embedded-helpers.js";
 
 export type SessionEntry = { type: string; customType: string; data: unknown };

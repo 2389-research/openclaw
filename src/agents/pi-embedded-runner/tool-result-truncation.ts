@@ -1,6 +1,6 @@
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
-import type { TextContent } from "@mariozechner/pi-ai";
-import { SessionManager } from "@mariozechner/pi-coding-agent";
+import type { AgentMessage } from "../../agent-ports/pi-agent-core.js";
+import type { TextContent } from "../../agent-ports/pi-ai.js";
+import { SessionManager } from "../../agent-ports/pi-coding-agent.js";
 import { log } from "./logger.js";
 
 /**

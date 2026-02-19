@@ -1,6 +1,6 @@
-import type { AgentTool, AgentToolResult } from "@mariozechner/pi-agent-core";
 import { Type } from "@sinclair/typebox";
 import { describe, expect, it } from "vitest";
+import type { AgentTool, AgentToolResult } from "../agent-ports/pi-agent-core.js";
 import { splitSdkTools } from "./pi-embedded-runner.js";
 
 function createStubTool(name: string): AgentTool {

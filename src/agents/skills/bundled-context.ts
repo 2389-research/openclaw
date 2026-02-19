@@ -1,4 +1,4 @@
-import { loadSkillsFromDir } from "@mariozechner/pi-coding-agent";
+import { loadSkillsFromDir } from "../../agent-ports/pi-coding-agent.js";
 import { createSubsystemLogger } from "../../logging/subsystem.js";
 import { resolveBundledSkillsDir, type BundledSkillsResolveOptions } from "./bundled-dir.js";
 
