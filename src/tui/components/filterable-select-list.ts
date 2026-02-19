@@ -1,4 +1,5 @@
-import type { Component } from "@mariozechner/pi-tui";
+import chalk from "chalk";
+import type { Component } from "../../agent-ports/pi-tui.js";
 import {
   Input,
   matchesKey,
@@ -6,8 +7,7 @@ import {
   SelectList,
   type SelectListTheme,
   getEditorKeybindings,
-} from "@mariozechner/pi-tui";
-import chalk from "chalk";
+} from "../../agent-ports/pi-tui.js";
 import { fuzzyFilterLower, prepareSearchItems } from "./fuzzy-filter.js";
 
 export interface FilterableSelectItem extends SelectItem {

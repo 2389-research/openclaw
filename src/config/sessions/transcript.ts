@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { CURRENT_SESSION_VERSION, SessionManager } from "@mariozechner/pi-coding-agent";
+import { createSessionStore, getCurrentSessionVersion } from "../../agent-ports/create.js";
 import { emitSessionTranscriptUpdate } from "../../sessions/transcript-events.js";
 import { resolveDefaultSessionStorePath, resolveSessionFilePath } from "./paths.js";
 import { loadSessionStore, updateSessionStore } from "./store.js";
@@ -67,7 +67,7 @@ async function ensureSessionHeader(params: {
   await fs.promises.mkdir(path.dirname(params.sessionFile), { recursive: true });
   const header = {
     type: "session",
-    version: CURRENT_SESSION_VERSION,
+    version: getCurrentSessionVersion(),
     id: params.sessionId,
     timestamp: new Date().toISOString(),
     cwd: process.cwd(),
@@ -121,8 +121,9 @@ export async function appendAssistantMessageToSessionTranscript(params: {
 
   await ensureSessionHeader({ sessionFile, sessionId: entry.sessionId });
 
-  const sessionManager = SessionManager.open(sessionFile);
-  sessionManager.appendMessage({
+  const storeHandle = createSessionStore();
+  const sessionHandle = storeHandle.open(sessionFile);
+  sessionHandle.appendMessage({
     role: "assistant",
     content: [{ type: "text", text: mirrorText }],
     api: "openai-responses",

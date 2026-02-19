@@ -1,4 +1,4 @@
-import { Container, Markdown, Spacer } from "@mariozechner/pi-tui";
+import { Container, Markdown, Spacer } from "../../agent-ports/pi-tui.js";
 import { markdownTheme, theme } from "../theme/theme.js";
 
 export class AssistantMessageComponent extends Container {

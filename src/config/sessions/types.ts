@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import type { Skill } from "@mariozechner/pi-coding-agent";
+import type { ResolvedSkill } from "../../agent-ports/index.js";
 import type { ChatType } from "../../channels/chat-type.js";
 import type { ChannelId } from "../../channels/plugins/types.js";
 import type { DeliveryContext } from "../../utils/delivery-context.js";
@@ -146,7 +146,7 @@ export type SessionSkillSnapshot = {
   skills: Array<{ name: string; primaryEnv?: string }>;
   /** Normalized agent-level filter used to build this snapshot; undefined means unrestricted. */
   skillFilter?: string[];
-  resolvedSkills?: Skill[];
+  resolvedSkills?: ResolvedSkill[];
   version?: number;
 };
 

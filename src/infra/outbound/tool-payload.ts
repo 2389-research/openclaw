@@ -1,6 +1,6 @@
-import type { AgentToolResult } from "@mariozechner/pi-agent-core";
+import type { ActionToolResult } from "../../agent-ports/index.js";
 
-export function extractToolPayload(result: AgentToolResult<unknown>): unknown {
+export function extractToolPayload(result: ActionToolResult): unknown {
   if (result.details !== undefined) {
     return result.details;
   }

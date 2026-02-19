@@ -1,11 +1,11 @@
+import chalk from "chalk";
+import { highlight, supportsLanguage } from "cli-highlight";
 import type {
   EditorTheme,
   MarkdownTheme,
   SelectListTheme,
   SettingsListTheme,
-} from "@mariozechner/pi-tui";
-import chalk from "chalk";
-import { highlight, supportsLanguage } from "cli-highlight";
+} from "../../agent-ports/pi-tui.js";
 import type { SearchableSelectListTheme } from "../components/searchable-select-list.js";
 import { createSyntaxTheme } from "./syntax-theme.js";
 

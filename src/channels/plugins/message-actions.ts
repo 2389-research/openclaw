@@ -1,4 +1,4 @@
-import type { AgentToolResult } from "@mariozechner/pi-agent-core";
+import type { ActionToolResult } from "../../agent-ports/index.js";
 import type { OpenClawConfig } from "../../config/config.js";
 import { getChannelPlugin, listChannelPlugins } from "./index.js";
 import type { ChannelMessageActionContext, ChannelMessageActionName } from "./types.js";
@@ -59,7 +59,7 @@ export function supportsChannelMessageCardsForChannel(params: {
 
 export async function dispatchChannelMessageAction(
   ctx: ChannelMessageActionContext,
-): Promise<AgentToolResult<unknown> | null> {
+): Promise<ActionToolResult | null> {
   const plugin = getChannelPlugin(ctx.channel);
   if (!plugin?.actions?.handleAction) {
     return null;

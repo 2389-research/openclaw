@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
 import type { Command } from "commander";
+import type { MessageRecord } from "../agent-ports/index.js";
 import type { AuthProfileCredential, OAuthCredential } from "../agents/auth-profiles/types.js";
 import type { AnyAgentTool } from "../agents/tools/common.js";
 import type { ReplyPayload } from "../auto-reply/types.js";
@@ -507,25 +507,25 @@ export type PluginHookToolResultPersistEvent = {
    * The toolResult message about to be written to the session transcript.
    * Handlers may return a modified message (e.g. drop non-essential fields).
    */
-  message: AgentMessage;
+  message: MessageRecord;
   /** True when the tool result was synthesized by a guard/repair step. */
   isSynthetic?: boolean;
 };
 
 export type PluginHookToolResultPersistResult = {
-  message?: AgentMessage;
+  message?: MessageRecord;
 };
 
 // before_message_write hook
 export type PluginHookBeforeMessageWriteEvent = {
-  message: AgentMessage;
+  message: MessageRecord;
   sessionKey?: string;
   agentId?: string;
 };
 
 export type PluginHookBeforeMessageWriteResult = {
   block?: boolean; // If true, message is NOT written to JSONL
-  message?: AgentMessage; // Optional: modified message to write instead
+  message?: MessageRecord; // Optional: modified message to write instead
 };
 
 // Session context

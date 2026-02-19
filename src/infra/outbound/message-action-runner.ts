@@ -1,4 +1,4 @@
-import type { AgentToolResult } from "@mariozechner/pi-agent-core";
+import type { ActionToolResult } from "../../agent-ports/index.js";
 import { resolveSessionAgentId } from "../../agents/agent-scope.js";
 import {
   readNumberParam,
@@ -111,7 +111,7 @@ export type MessageActionRunResult =
       to: string;
       handledBy: "plugin" | "core";
       payload: unknown;
-      toolResult?: AgentToolResult<unknown>;
+      toolResult?: ActionToolResult;
       sendResult?: MessageSendResult;
       dryRun: boolean;
     }
@@ -138,7 +138,7 @@ export type MessageActionRunResult =
       to: string;
       handledBy: "plugin" | "core";
       payload: unknown;
-      toolResult?: AgentToolResult<unknown>;
+      toolResult?: ActionToolResult;
       pollResult?: MessagePollResult;
       dryRun: boolean;
     }
@@ -148,13 +148,11 @@ export type MessageActionRunResult =
       action: Exclude<ChannelMessageActionName, "send" | "poll">;
       handledBy: "plugin" | "dry-run";
       payload: unknown;
-      toolResult?: AgentToolResult<unknown>;
+      toolResult?: ActionToolResult;
       dryRun: boolean;
     };
 
-export function getToolResult(
-  result: MessageActionRunResult,
-): AgentToolResult<unknown> | undefined {
+export function getToolResult(result: MessageActionRunResult): ActionToolResult | undefined {
   return "toolResult" in result ? result.toolResult : undefined;
 }
 

@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { CURRENT_SESSION_VERSION } from "@mariozechner/pi-coding-agent";
 import { describe, expect, it, vi } from "vitest";
+import { getCurrentSessionVersion } from "../../agent-ports/create.js";
 import type { GatewayRequestContext } from "./types.js";
 
 // Guardrail: Ensure gateway "injected" assistant transcript messages are appended via SessionManager,
@@ -17,7 +17,7 @@ describe("gateway chat.inject transcript writes", () => {
       transcriptPath,
       `${JSON.stringify({
         type: "session",
-        version: CURRENT_SESSION_VERSION,
+        version: getCurrentSessionVersion(),
         id: "sess-1",
         timestamp: new Date(0).toISOString(),
         cwd: "/tmp",

@@ -1,4 +1,4 @@
-import type { ImageContent } from "@mariozechner/pi-ai";
+import type { ImageContent } from "../agent-ports/pi-ai.js";
 import type { TypingController } from "./reply/typing.js";
 
 export type BlockReplyContext = {

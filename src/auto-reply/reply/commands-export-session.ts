@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { SessionEntry as PiSessionEntry, SessionHeader } from "@mariozechner/pi-coding-agent";
-import { SessionManager } from "@mariozechner/pi-coding-agent";
+import { createSessionStore } from "../../agent-ports/create.js";
+import type { SessionEntryRecord, SessionHeaderRecord } from "../../agent-ports/session-store.js";
 import {
   resolveDefaultSessionStorePath,
   resolveSessionFilePath,
@@ -17,8 +17,8 @@ import type { HandleCommandsParams } from "./commands-types.js";
 const EXPORT_HTML_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "export-html");
 
 interface SessionData {
-  header: SessionHeader | null;
-  entries: PiSessionEntry[];
+  header: SessionHeaderRecord;
+  entries: SessionEntryRecord[];
   leafId: string | null;
   systemPrompt?: string;
   tools?: Array<{ name: string; description?: string; parameters?: unknown }>;
@@ -141,10 +141,11 @@ export async function buildExportSessionReply(params: HandleCommandsParams): Pro
   }
 
   // 2. Load session entries
-  const sessionManager = SessionManager.open(sessionFile);
-  const entries = sessionManager.getEntries();
-  const header = sessionManager.getHeader();
-  const leafId = sessionManager.getLeafId();
+  const sessionStore = createSessionStore();
+  const sessionHandle = sessionStore.open(sessionFile);
+  const entries = sessionHandle.getEntries();
+  const header = sessionHandle.getHeader();
+  const leafId = sessionHandle.getLeafId();
 
   // 3. Build full system prompt
   const { systemPrompt, tools } = await resolveCommandsSystemPromptBundle(params);

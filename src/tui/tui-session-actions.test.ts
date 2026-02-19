@@ -52,7 +52,7 @@ describe("tui session actions", () => {
     const { refreshSessionInfo } = createSessionActions({
       client: { listSessions } as unknown as GatewayChatClient,
       chatLog: { addSystem: vi.fn() } as unknown as import("./components/chat-log.js").ChatLog,
-      tui: { requestRender } as unknown as import("@mariozechner/pi-tui").TUI,
+      tui: { requestRender } as unknown as import("../agent-ports/pi-tui.js").TUI,
       opts: {},
       state,
       agentNames: new Map(),

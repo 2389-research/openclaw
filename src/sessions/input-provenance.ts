@@ -1,5 +1,3 @@
-import type { AgentMessage } from "@mariozechner/pi-agent-core";
-
 export const INPUT_PROVENANCE_KIND_VALUES = [
   "external_user",
   "inter_session",
@@ -45,10 +43,9 @@ export function normalizeInputProvenance(value: unknown): InputProvenance | unde
   };
 }
 
-export function applyInputProvenanceToUserMessage(
-  message: AgentMessage,
-  inputProvenance: InputProvenance | undefined,
-): AgentMessage {
+export function applyInputProvenanceToUserMessage<
+  TMessage extends { role?: unknown; provenance?: unknown },
+>(message: TMessage, inputProvenance: InputProvenance | undefined): TMessage {
   if (!inputProvenance) {
     return message;
   }
@@ -62,7 +59,7 @@ export function applyInputProvenanceToUserMessage(
   return {
     ...(message as unknown as Record<string, unknown>),
     provenance: inputProvenance,
-  } as unknown as AgentMessage;
+  } as unknown as TMessage;
 }
 
 export function isInterSessionInputProvenance(value: unknown): boolean {

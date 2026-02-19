@@ -230,7 +230,8 @@ describe("gateway chat transcript writes (guardrail)", () => {
 
     expect(src.includes("fs.appendFileSync(transcriptPath")).toBe(false);
 
-    expect(src).toContain("SessionManager.open(transcriptPath)");
+    expect(src).toContain("createSessionStore()");
+    expect(src).toContain("store.open(transcriptPath)");
     expect(src).toContain("appendMessage(");
   });
 });

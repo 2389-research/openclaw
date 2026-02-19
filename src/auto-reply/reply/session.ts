@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { CURRENT_SESSION_VERSION, SessionManager } from "@mariozechner/pi-coding-agent";
+import { createSessionStore, getCurrentSessionVersion } from "../../agent-ports/create.js";
 import { resolveSessionAgentId } from "../../agents/agent-scope.js";
 import { normalizeChatType } from "../../channels/chat-type.js";
 import type { OpenClawConfig } from "../../config/config.js";
@@ -68,7 +68,8 @@ function forkSessionFromParent(params: {
     return null;
   }
   try {
-    const manager = SessionManager.open(parentSessionFile);
+    const sessionStore = createSessionStore();
+    const manager = sessionStore.open(parentSessionFile);
     const leafId = manager.getLeafId();
     if (leafId) {
       const sessionFile = manager.createBranchedSession(leafId) ?? manager.getSessionFile();
@@ -83,7 +84,7 @@ function forkSessionFromParent(params: {
     const sessionFile = path.join(manager.getSessionDir(), `${fileTimestamp}_${sessionId}.jsonl`);
     const header = {
       type: "session",
-      version: CURRENT_SESSION_VERSION,
+      version: getCurrentSessionVersion(),
       id: sessionId,
       timestamp,
       cwd: manager.getCwd(),

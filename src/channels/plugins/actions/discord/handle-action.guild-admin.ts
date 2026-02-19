@@ -1,4 +1,4 @@
-import type { AgentToolResult } from "@mariozechner/pi-agent-core";
+import type { ActionToolResult } from "../../../../agent-ports/index.js";
 import {
   readNumberParam,
   readStringArrayParam,
@@ -13,7 +13,7 @@ export async function tryHandleDiscordMessageActionGuildAdmin(params: {
   ctx: Ctx;
   resolveChannelId: () => string;
   readParentIdParam: (params: Record<string, unknown>) => string | null | undefined;
-}): Promise<AgentToolResult<unknown> | undefined> {
+}): Promise<ActionToolResult | undefined> {
   const { ctx, resolveChannelId, readParentIdParam } = params;
   const { action, params: actionParams, cfg } = ctx;
   const accountId = ctx.accountId ?? readStringParam(actionParams, "accountId");

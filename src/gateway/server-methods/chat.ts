@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { CURRENT_SESSION_VERSION, SessionManager } from "@mariozechner/pi-coding-agent";
+import { createSessionStore, getCurrentSessionVersion } from "../../agent-ports/create.js";
+import type { Message } from "../../agent-ports/types.js";
 import { resolveSessionAgentId } from "../../agents/agent-scope.js";
 import { resolveThinkingDefault } from "../../agents/model-selection.js";
 import { resolveAgentTimeoutMs } from "../../agents/timeout.js";
@@ -50,7 +51,6 @@ type TranscriptAppendResult = {
   error?: string;
 };
 
-type AppendMessageArg = Parameters<SessionManager["appendMessage"]>[0];
 type AbortOrigin = "rpc" | "stop-command";
 
 type AbortedPartialSnapshot = {
@@ -294,7 +294,7 @@ function ensureTranscriptFile(params: { transcriptPath: string; sessionId: strin
     fs.mkdirSync(path.dirname(params.transcriptPath), { recursive: true });
     const header = {
       type: "session",
-      version: CURRENT_SESSION_VERSION,
+      version: getCurrentSessionVersion(),
       id: params.sessionId,
       timestamp: new Date().toISOString(),
       cwd: process.cwd(),
@@ -385,7 +385,7 @@ function appendAssistantTranscriptMessage(params: {
       total: 0,
     },
   };
-  const messageBody: AppendMessageArg & Record<string, unknown> = {
+  const messageBody: Message = {
     role: "assistant",
     content: [{ type: "text", text: `${labelPrefix}${params.message}` }],
     timestamp: now,
@@ -410,10 +410,11 @@ function appendAssistantTranscriptMessage(params: {
   };
 
   try {
-    // IMPORTANT: Use SessionManager so the entry is attached to the current leaf via parentId.
+    // IMPORTANT: Use the session store adapter so the entry is attached to the current leaf via parentId.
     // Raw jsonl appends break the parent chain and can hide compaction summaries from context.
-    const sessionManager = SessionManager.open(transcriptPath);
-    const messageId = sessionManager.appendMessage(messageBody);
+    const store = createSessionStore();
+    const handle = store.open(transcriptPath);
+    const messageId = handle.appendMessage(messageBody);
     return { ok: true, messageId, message: messageBody };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };

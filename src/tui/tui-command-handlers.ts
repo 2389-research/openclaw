@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { Component, TUI } from "@mariozechner/pi-tui";
+import type { Component, TUI } from "../agent-ports/pi-tui.js";
 import {
   formatThinkingLevels,
   normalizeUsageDisplay,
