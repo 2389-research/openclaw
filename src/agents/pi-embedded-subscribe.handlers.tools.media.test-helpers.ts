@@ -1,5 +1,5 @@
 import type { Mock } from "vitest";
-import type { AgentEvent } from "../agent-ports/pi-agent-core.js";
+import type { StreamEvent } from "../agent-ports/events.js";
 import {
   handleToolExecutionEnd,
   handleToolExecutionStart,
@@ -30,7 +30,7 @@ function asFullContext(ctx: MockEmbeddedContext): EmbeddedPiSubscribeContext {
 /** Typed wrapper around {@link handleToolExecutionStart}. */
 export function callToolExecutionStart(
   ctx: MockEmbeddedContext,
-  evt: AgentEvent & { toolName: string; toolCallId: string; args: unknown },
+  evt: StreamEvent & { toolName: string; toolCallId: string; args: unknown },
 ): Promise<void> {
   return handleToolExecutionStart(asFullContext(ctx), evt);
 }
@@ -38,7 +38,7 @@ export function callToolExecutionStart(
 /** Typed wrapper around {@link handleToolExecutionEnd}. */
 export function callToolExecutionEnd(
   ctx: MockEmbeddedContext,
-  evt: AgentEvent & {
+  evt: StreamEvent & {
     toolName: string;
     toolCallId: string;
     isError: boolean;

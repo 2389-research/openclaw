@@ -1,4 +1,4 @@
-import type { AgentEvent } from "../agent-ports/pi-agent-core.js";
+import type { StreamEvent } from "../agent-ports/events.js";
 import { emitAgentEvent } from "../infra/agent-events.js";
 import { getGlobalHookRunner } from "../plugins/hook-runner-global.js";
 import type { PluginHookAfterToolCallEvent } from "../plugins/types.js";
@@ -130,7 +130,7 @@ function collectMessagingMediaUrlsFromToolResult(result: unknown): string[] {
 
 export async function handleToolExecutionStart(
   ctx: ToolHandlerContext,
-  evt: AgentEvent & { toolName: string; toolCallId: string; args: unknown },
+  evt: StreamEvent & { toolName: string; toolCallId: string; args: unknown },
 ) {
   // Flush pending block replies to preserve message boundaries before tool execution.
   ctx.flushBlockReplyBuffer();
@@ -221,7 +221,7 @@ export async function handleToolExecutionStart(
 
 export function handleToolExecutionUpdate(
   ctx: ToolHandlerContext,
-  evt: AgentEvent & {
+  evt: StreamEvent & {
     toolName: string;
     toolCallId: string;
     partialResult?: unknown;
@@ -253,7 +253,7 @@ export function handleToolExecutionUpdate(
 
 export async function handleToolExecutionEnd(
   ctx: ToolHandlerContext,
-  evt: AgentEvent & {
+  evt: StreamEvent & {
     toolName: string;
     toolCallId: string;
     isError: boolean;

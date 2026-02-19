@@ -1,4 +1,4 @@
-import type { AgentMessage } from "../agent-ports/pi-agent-core.js";
+import type { AssistantMessage } from "../agent-ports/pi-ai.js";
 import { parseReplyDirectives } from "../auto-reply/reply/reply-directives.js";
 import { createStreamingDirectiveAccumulator } from "../auto-reply/reply/streaming-directives.js";
 import { formatToolAggregate } from "../auto-reply/tool-meta.js";
@@ -593,7 +593,7 @@ export function subscribeEmbeddedPiSession(params: SubscribeEmbeddedPiSessionPar
     resetAssistantMessageState(0);
   };
 
-  const noteLastAssistant = (msg: AgentMessage) => {
+  const noteLastAssistant = (msg: AssistantMessage) => {
     if (msg?.role === "assistant") {
       state.lastAssistant = msg;
     }

@@ -1,8 +1,10 @@
 // Framework-agnostic streaming event types for the agent ports layer.
+import type { Message } from "./types.js";
 
 export interface MessageStartEvent {
   type: "message_start";
   messageId?: string;
+  message?: Message;
 }
 
 export interface ContentDeltaEvent {
@@ -30,10 +32,12 @@ export interface ToolInputDeltaEvent {
   partialJson: string;
 }
 
-export type StreamEvent =
+export type KnownStreamEvent =
   | MessageStartEvent
   | ContentDeltaEvent
   | ContentStopEvent
   | MessageStopEvent
   | ToolUseStartEvent
   | ToolInputDeltaEvent;
+
+export type StreamEvent = KnownStreamEvent | { type: string; [key: string]: unknown };

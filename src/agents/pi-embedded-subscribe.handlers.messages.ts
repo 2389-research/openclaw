@@ -1,4 +1,6 @@
-import type { AgentEvent, AgentMessage } from "../agent-ports/pi-agent-core.js";
+import type { StreamEvent } from "../agent-ports/events.js";
+import type { AssistantMessage } from "../agent-ports/pi-ai.js";
+import type { Message } from "../agent-ports/types.js";
 import { parseReplyDirectives } from "../auto-reply/reply/reply-directives.js";
 import { SILENT_REPLY_TOKEN } from "../auto-reply/tokens.js";
 import { emitAgentEvent } from "../infra/agent-events.js";
@@ -47,7 +49,7 @@ export function resolveSilentReplyFallbackText(params: {
 
 export function handleMessageStart(
   ctx: EmbeddedPiSubscribeContext,
-  evt: AgentEvent & { message: AgentMessage },
+  evt: StreamEvent & { message: Message },
 ) {
   const msg = evt.message;
   if (msg?.role !== "assistant") {
@@ -66,14 +68,15 @@ export function handleMessageStart(
 
 export function handleMessageUpdate(
   ctx: EmbeddedPiSubscribeContext,
-  evt: AgentEvent & { message: AgentMessage; assistantMessageEvent?: unknown },
+  evt: StreamEvent & { message: Message; assistantMessageEvent?: unknown },
 ) {
   const msg = evt.message;
   if (msg?.role !== "assistant") {
     return;
   }
 
-  ctx.noteLastAssistant(msg);
+  const assistantMessage = msg as unknown as AssistantMessage;
+  ctx.noteLastAssistant(assistantMessage);
 
   const assistantEvent = evt.assistantMessageEvent;
   const assistantRecord =
@@ -207,14 +210,14 @@ export function handleMessageUpdate(
 
 export function handleMessageEnd(
   ctx: EmbeddedPiSubscribeContext,
-  evt: AgentEvent & { message: AgentMessage },
+  evt: StreamEvent & { message: Message },
 ) {
   const msg = evt.message;
   if (msg?.role !== "assistant") {
     return;
   }
 
-  const assistantMessage = msg;
+  const assistantMessage = msg as unknown as AssistantMessage;
   ctx.noteLastAssistant(assistantMessage);
   ctx.recordAssistantUsage((assistantMessage as { usage?: unknown }).usage);
   promoteThinkingTagsToBlocks(assistantMessage);

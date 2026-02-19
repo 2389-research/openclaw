@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { AgentEvent } from "../agent-ports/pi-agent-core.js";
+import type { StreamEvent } from "../agent-ports/events.js";
 import type { MessagingToolSend } from "./pi-embedded-messaging.js";
 import {
   handleToolExecutionEnd,
@@ -10,8 +10,19 @@ import type {
   ToolHandlerContext,
 } from "./pi-embedded-subscribe.handlers.types.js";
 
-type ToolExecutionStartEvent = Extract<AgentEvent, { type: "tool_execution_start" }>;
-type ToolExecutionEndEvent = Extract<AgentEvent, { type: "tool_execution_end" }>;
+type ToolExecutionStartEvent = StreamEvent & {
+  type: "tool_execution_start";
+  toolName: string;
+  toolCallId: string;
+  args: unknown;
+};
+type ToolExecutionEndEvent = StreamEvent & {
+  type: "tool_execution_end";
+  toolName: string;
+  toolCallId: string;
+  isError: boolean;
+  result?: unknown;
+};
 
 function createTestContext(): {
   ctx: ToolHandlerContext;

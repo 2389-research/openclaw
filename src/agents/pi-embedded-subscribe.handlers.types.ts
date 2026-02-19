@@ -1,4 +1,6 @@
-import type { AgentEvent, AgentMessage } from "../agent-ports/pi-agent-core.js";
+import type { StreamEvent } from "../agent-ports/events.js";
+import type { AssistantMessage } from "../agent-ports/pi-ai.js";
+import type { Message } from "../agent-ports/types.js";
 import type { ReplyDirectiveParseResult } from "../auto-reply/reply/reply-directives.js";
 import type { ReasoningLevel } from "../auto-reply/thinking.js";
 import type { InlineCodeState } from "../markdown/code-spans.js";
@@ -75,7 +77,7 @@ export type EmbeddedPiSubscribeState = {
   pendingMessagingTargets: Map<string, MessagingToolSend>;
   successfulCronAdds: number;
   pendingMessagingMediaUrls: Map<string, string[]>;
-  lastAssistant?: AgentMessage;
+  lastAssistant?: AssistantMessage;
 };
 
 export type EmbeddedPiSubscribeContext = {
@@ -85,7 +87,7 @@ export type EmbeddedPiSubscribeContext = {
   blockChunking?: BlockReplyChunking;
   blockChunker: EmbeddedBlockChunker | null;
   hookRunner?: HookRunner;
-  noteLastAssistant: (msg: AgentMessage) => void;
+  noteLastAssistant: (msg: AssistantMessage) => void;
 
   shouldEmitToolResult: () => boolean;
   shouldEmitToolOutput: () => boolean;
@@ -164,6 +166,6 @@ export type ToolHandlerContext = {
 };
 
 export type EmbeddedPiSubscribeEvent =
-  | AgentEvent
+  | StreamEvent
   | { type: string; [k: string]: unknown }
-  | { type: "message_start"; message: AgentMessage };
+  | { type: "message_start"; message: Message };
